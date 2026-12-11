@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+
+# Based on https://github.com/0xiuks/yw-QR-pwn
 import os
 import struct
 
