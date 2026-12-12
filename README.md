@@ -29,8 +29,7 @@ A PC-free, SD-manipulation-free Nintendo 3DS CFW (`boot9strap` + `Luma3DS`) inst
 5. Launch **`nimdsphax`** from the list to start **SafeB9SInstaller**.
 6. Follow the instructions for SafeB9SInstaller.
 
-Proceed to finalizing setup (installing core apps, NAND backup, etc.) after rebooting.
-GM9 Scripts, FBI.cia, and ftpd-classic.cia have been downloaded.
+Proceed to finalizing setup.
 
 ## Disclaimer
 
