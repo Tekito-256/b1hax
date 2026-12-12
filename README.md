@@ -38,7 +38,7 @@ Use at your own risk. The author is not responsible for any bricked consoles, da
 
 ## Credits
 - **[yw-QR-pwn](https://github.com/0xiuks/yw-QR-pwn)** — 0xiuks
-- **ninjhax** — smea & contributors
-- **nimdsphax** — zoogie & contributors
+- **ninjhax** — smea, zoogie & contributors
+- **nimdsphax** — luigoalma & contributors
 - **boot9strap / SafeB9SInstaller** — SciresM, d0k3 & contributors
 - **Luma3DS** — LumaTeam & contributors
