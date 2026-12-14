@@ -28,16 +28,15 @@ ROPDB_TARGETS = $(addsuffix _ropdb.txt, $(addprefix menu_ropdb/, $(ROPDB_VERSION
 
 OUTNAME = $(FIRMVERSION)_$(REGION)_$(MENUVERSION)_$(MSETVERSION)
 
-QRCODE_TARGET0	:=	q/$(OUTNAME).png
-
 SCRIPTS = "scripts"
 
-.PHONY: directories all menu_ropdb build/constants firm_constants/constants.txt b1_constants/constants.txt region_constants/constants.txt menu_ropdb/ropdb.txt menu_payload/menu_payload_loadropbin.bin cn_save_initial_loader/cn_save_initial_loader.bin cn_qr_installer/cn_qr_installer.bin.png
+CN_INITIAL = cn_save_initial_loader/cn_initial
 
-all: directories build/constants build/cn_save_initial_loader.bin $(QRCODE_TARGET0)
+.PHONY: directories all menu_ropdb build/constants firm_constants/constants.txt b1_constants/constants.txt region_constants/constants.txt menu_ropdb/ropdb.txt menu_payload/menu_payload_loadropbin.bin $(CN_INITIAL)/cn_initial.bin
+
+all: directories build/constants build/cn_initial.bin
 directories:
 	@mkdir -p build
-	@mkdir -p q
 
 menu_ropdb: $(ROPDB_TARGETS)
 
@@ -57,21 +56,12 @@ menu_ropdb/ropdb.txt: menu_ropdb/$(MENUVERSION)_ropdb.txt
 build/constants: firm_constants/constants.txt b1_constants/constants.txt region_constants/constants.txt menu_ropdb/ropdb.txt
 	@python $(SCRIPTS)/makeHeaders.py $(FIRMVERSION) $(CNVERSION) $(MSETVERSION) $(ROVERSION) $(MENUVERSION) $(REGION) $(OUTNAME) build/constants $^
 	@cd menu_payload && make
-	@cp menu_payload/menu_payload_loadropbin.bin cn_save_initial_loader/cn_initial/data/
+	@cp menu_payload/menu_payload_loadropbin.bin $(CN_INITIAL)/data/
 
-q/$(OUTNAME).png: build/cn_qr_installer.bin.png
-	@cp build/cn_qr_installer.bin.png q/$(OUTNAME).png
-
-build/cn_save_initial_loader.bin: cn_save_initial_loader/cn_save_initial_loader.bin
-	@cp cn_save_initial_loader/cn_save_initial_loader.bin build
-	@cp cn_save_initial_loader/cn_save_initial_loader.bin cn_qr_installer/
-cn_save_initial_loader/cn_save_initial_loader.bin:
-	@cd cn_save_initial_loader && make
-	@cp cn_save_initial_loader/cn_save_initial_loader.bin cn_qr_installer/data.bin
-	
-build/cn_qr_installer.bin.png: cn_qr_installer/cn_qr_installer.bin.png
-	@cd cn_qr_installer && make
-	@cp cn_qr_installer/cn_qr_installer.bin.png build
+build/cn_initial.bin: $(CN_INITIAL)/cn_initial.bin
+	@cp $(CN_INITIAL)/cn_initial.bin build
+$(CN_INITIAL)/cn_initial.bin:
+	$(MAKE) -C $(CN_INITIAL)
 
 clean:
 	@rm -rf build/*
@@ -79,7 +69,6 @@ clean:
 	@cd b1_constants && make clean
 	@cd region_constants && make clean
 	@cd menu_ropdb && make clean
-	@cd cn_qr_installer && make clean
-	@cd cn_save_initial_loader && make clean
+	@cd $(CN_INITIAL) && make clean
 	@cd menu_payload && make clean
 	@echo "all cleaned up !"

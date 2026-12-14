@@ -20,9 +20,6 @@
 #include "menu_payload_loadropbin_bin.h"
 //#include "menu_ropbin_bin.h"
 
-#define TOPFBADR1 ((u8*)CN_TOPFBADR1)
-#define TOPFBADR2 ((u8*)CN_TOPFBADR2)
-
 /*
 void _memset(void *s, int c, int n){  //this is my recollection of memset. i'm sure it's not very good lol.
 	
