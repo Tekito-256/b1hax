@@ -106,4 +106,18 @@
 	("CN_SCANLOOP_MAGICVAL", "(0xEB000008)"),
 	("CN_SCANLOOP_TARGETCODE", "(0x00100000)"),
 	("CN_APPEXIT", "(0x0028edc8)"),
+
+	# Yo-kai Watch Busters (JPN, Ver 2.3) / used by cn_initial
+	("B1_GSPHANDLE_ADR", "(0x0068FBDC)"),
+	("B1_GSPGPU_FlushDataCache_ADR", "(0x00177560)"),
+	("B1_GSPGPU_TEXTURECOPY", "(0x001771A8)"),
+
+	("B1_HTTP_OBJ_PTR_ADR", "(0x0068F180)"),
+	("B1_HTTP_OPEN", "(0x0026FEB8)"),
+	("B1_HTTP_BEGIN", "(0x0026FE28)"),
+	("B1_HTTP_RECV", "(0x0026FDB0)"),
+	("B1_HTTP_CLOSE", "(0x0026FE48)"),
+
+	("B1_LINEAR_BUFFER", "(0x30200000)"),
+	("B1_APPEXIT", "(0x00128014)"),
 ]
