@@ -32,7 +32,7 @@ QRCODE_TARGET0	:=	q/$(OUTNAME).png
 
 SCRIPTS = "scripts"
 
-.PHONY: directories all menu_ropdb build/constants firm_constants/constants.txt cn_constants/constants.txt region_constants/constants.txt menu_ropdb/ropdb.txt menu_payload/menu_payload_loadropbin.bin cn_save_initial_loader/cn_save_initial_loader.bin cn_qr_installer/cn_qr_installer.bin.png
+.PHONY: directories all menu_ropdb build/constants firm_constants/constants.txt b1_constants/constants.txt region_constants/constants.txt menu_ropdb/ropdb.txt menu_payload/menu_payload_loadropbin.bin cn_save_initial_loader/cn_save_initial_loader.bin cn_qr_installer/cn_qr_installer.bin.png
 
 all: directories build/constants build/cn_save_initial_loader.bin $(QRCODE_TARGET0)
 directories:
@@ -47,14 +47,14 @@ menu_ropdb/%_ropdb.txt: menu_ropdb/17415_ropdb_proto.txt
 
 firm_constants/constants.txt:
 	@cd firm_constants && make
-cn_constants/constants.txt:
-	@cd cn_constants && make
+b1_constants/constants.txt:
+	@cd b1_constants && make
 region_constants/constants.txt:
 	@cd region_constants && make
 menu_ropdb/ropdb.txt: menu_ropdb/$(MENUVERSION)_ropdb.txt
 	@cd menu_ropdb && make
 	
-build/constants: firm_constants/constants.txt cn_constants/constants.txt region_constants/constants.txt menu_ropdb/ropdb.txt
+build/constants: firm_constants/constants.txt b1_constants/constants.txt region_constants/constants.txt menu_ropdb/ropdb.txt
 	@python $(SCRIPTS)/makeHeaders.py $(FIRMVERSION) $(CNVERSION) $(MSETVERSION) $(ROVERSION) $(MENUVERSION) $(REGION) $(OUTNAME) build/constants $^
 	@cd menu_payload && make
 	@cp menu_payload/menu_payload_loadropbin.bin cn_save_initial_loader/cn_initial/data/
@@ -76,7 +76,7 @@ build/cn_qr_installer.bin.png: cn_qr_installer/cn_qr_installer.bin.png
 clean:
 	@rm -rf build/*
 	@cd firm_constants && make clean
-	@cd cn_constants && make clean
+	@cd b1_constants && make clean
 	@cd region_constants && make clean
 	@cd menu_ropdb && make clean
 	@cd cn_qr_installer && make clean

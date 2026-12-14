@@ -53,8 +53,8 @@ void _strcpy(char* dst, char* src)
 // OK
 Result GSP_FlushDCache(u32* addr, u32 size)
 {
-	Result (*_GSPGPU_FlushDataCache)(Handle* handle, Handle kprocess, u32* addr, u32 size)=(void*)0x00177560;
-	Handle* gspHandle=(Handle*)0x0068FBDC;
+	Result (*_GSPGPU_FlushDataCache)(Handle* handle, Handle kprocess, u32* addr, u32 size)=(void*)B1_GSPGPU_FlushDataCache_ADR;
+	Handle* gspHandle=(Handle*)B1_GSPHANDLE_ADR;
 	return _GSPGPU_FlushDataCache(gspHandle, 0xFFFF8001, addr, size);
 }
 
@@ -91,25 +91,25 @@ Result _GSPGPU_ReleaseRight(Handle handle)
 // OK
 void doGspwn(u32* src, u32* dst, u32 size)
 {
-	((void (*)(u32, u32, u32, u32, u32, u32, u32, u32))0x001771A8)(
+	((void (*)(u32, u32, u32, u32, u32, u32, u32, u32))B1_GSPGPU_TEXTURECOPY)(
         (u32)src, (u32)dst, size, 0, 0, 0, 0, 8);
 }
 
 void httpGet(const char* url, void* buf, unsigned int size)
 {
-    void* g_http = *(void**)0x0068F180;
+    void* g_http = *(void**)B1_HTTP_OBJ_PTR_ADR;
 
     int (*Open)(void*, const char*, int) =
-        (int (*)(void*, const char*, int))0x0026FEB8;
+        (int (*)(void*, const char*, int))B1_HTTP_OPEN;
 
     int (*Begin)(void*, int) =
-        (int (*)(void*, int))0x0026FE28;
+        (int (*)(void*, int))B1_HTTP_BEGIN;
 
     int (*Recv)(void*, int, void*, unsigned int) =
-        (int (*)(void*, int, void*, unsigned int))0x0026FDB0;
+        (int (*)(void*, int, void*, unsigned int))B1_HTTP_RECV;
 
     int (*Close)(void*, int) =
-        (int (*)(void*, int))0x0026FE48;
+        (int (*)(void*, int))B1_HTTP_CLOSE;
 
     int i = Open(g_http, url, 1);  // 1 = GET
     Begin(g_http, i);
@@ -199,7 +199,7 @@ int _main()
 {
 	// Handle* gspHandle=(Handle*)0x0068FBDC;
 	// u32* linear_buffer = (u32*)0x14200000;
-    u32* linear_buffer = (u32*)0x30200000;;
+    u32* linear_buffer = (u32*)B1_LINEAR_BUFFER;
 	//Result (*_GSPGPU_FlushDataCache)(Handle* handle, Handle kprocess, u32* addr, u32 size)=(void*)CN_GSPGPU_FlushDataCache_ADR;
 
 	//for(int i=0; i<0x46500*2;i++)((u8*)CN_TOPFBADR1)[i]=00;
@@ -351,7 +351,7 @@ int _main()
 	//svc_closeHandle(*gspHandle);
 	
 	//_aptExit();
-	void (*app_exit)(u32, u32, u32) = (void*)0x00128014; //use cninja's own code for the app exit, which is necessary to trigger smea's home menu takover sploit and allow 3ds dlp to be launched for *hax. also saves a lot of space not having all of those APT functions weighing down the code. we only have about 2.5KB to start with (due to QR format's limit).
+	void (*app_exit)(u32, u32, u32) = (void*)B1_APPEXIT; //use cninja's own code for the app exit, which is necessary to trigger smea's home menu takover sploit and allow 3ds dlp to be launched for *hax. also saves a lot of space not having all of those APT functions weighing down the code. we only have about 2.5KB to start with (due to QR format's limit).
 	app_exit(0,0,0);
 	//svc_exitProcess();
 	//__asm__ ("svc 3");
